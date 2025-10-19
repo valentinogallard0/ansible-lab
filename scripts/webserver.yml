@@ -1,0 +1,29 @@
+---
+- name: Instalar y configurar Apache en Amazon Linux
+  hosts: localhost
+  connection: local
+  become: true
+
+  tasks:
+    - name: Instalar httpd
+      package:
+        name: httpd
+        state: present
+
+    - name: Habilitar e iniciar httpd
+      service:
+        name: httpd
+        state: started
+        enabled: true
+
+    - name: Página de bienvenida
+      copy:
+        dest: /var/www/html/index.html
+        content: |
+          <html>
+            <head><title>SSM + Ansible + GitHub</title></head>
+            <body>
+              <h1>¡Configuración completada con éxito! 🚀</h1>
+              <p>Playbook ejecutado a través de AWS Systems Manager Run Command.</p>
+            </body>
+          </html>
